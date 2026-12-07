@@ -41,7 +41,28 @@ Nous avons identifié un certains nombre de dataset.
 | [ ] | Write & Improve | Intéressant pour les erreurs et la maîtrise linguistique | Contraintes juridiques importantes |
 | [x] | Dataset Daniel | Dataset constitué par un expert | — |
 
-@todo donner une estimation du nombre de datas
+### Données utilisées pour le modèle retenu
+Le modèle retenu (HistGradientBoosting) a été préparé à partir de quatre datasets disponibles via UniversalCEFR :
+
+| Dataset | Type de texte | Enregistrements |
+|---|---|---:|
+| CEFR-SP | Phrases | 10 004 |
+| ReadMe++ | Phrases | 2 822 |
+| ELG-CEFR-EN | Documents | 712 |
+| Cambridge Exams | Documents | 331 |
+| **Total** | | **13 869** |
+
+Après nettoyage et regroupement des textes similaires en familles, il reste 13 608 textes : 12 821 phrases et 787 documents.
+Chaque famille est affectée à un seul jeu, pour limiter les fuites de données :
+
+| Jeu | Phrases | Documents |
+|---|---:|---:|
+| Train | 7 694 | 471 |
+| Validation | 2 563 | 157 |
+| Test | 2 564 | 159 |
+
+Le modèle retenu est entraîné sur les 471 documents du jeu Train.
+Le détail est dans [la doc du modèle](../../ai/CEFR_classification/cefr_models/histgb/README.fr.md).
 
 ### Points de vigilance
 - certaines données sont potentiellement dupliquées entre les datasets

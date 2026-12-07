@@ -1,5 +1,8 @@
 # CEFR classification: Model C
 
+> Le modèle retenu pour LingoRank (HistGradientBoosting sur 32 features de documents) est documenté dans
+> [cefr_models/histgb/README.fr.md](./cefr_models/histgb/README.fr.md) ([English](./cefr_models/histgb/README.md)).
+
 Model C is integrated as `model_c_histgb` and implements the existing `BaseModel`
 contract. The four YAMLs in `training_configurations/` select the document-only,
 sentence-only, combined-minimal and combined-full feature sets. Each points to the
