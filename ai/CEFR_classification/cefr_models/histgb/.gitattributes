@@ -1,0 +1,3 @@
+# Preserve the byte fingerprints used in the original dataset lock.
+catalogue.json -text
+frozen_partition.json -text

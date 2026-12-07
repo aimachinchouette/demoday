@@ -1,0 +1,14 @@
+model: tfidf_logistic_regression
+dataset: datasets/preprocessed/basic/train.csv
+cross_validation:
+  n_splits: 5
+  scoring: f1_macro
+  sample_count: 11241
+best_score:
+  mean: 0.3551906807421813
+  std: 0.01883154082311615
+best_params:
+  classifier__C: 2.0
+  tfidf__ngram_range:
+  - 1
+  - 1

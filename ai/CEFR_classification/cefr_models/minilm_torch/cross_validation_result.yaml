@@ -1,0 +1,12 @@
+model: minilm_torch
+dataset: datasets/preprocessed/near_duplicate_filtered/train.csv
+cross_validation:
+  n_splits: 3
+  scoring: f1_macro
+  sample_count: 5000
+best_score:
+  mean: 0.4574183720692378
+  std: 0.02094452808538061
+best_params:
+  learning_rate: 7.5e-05
+  max_length: 128

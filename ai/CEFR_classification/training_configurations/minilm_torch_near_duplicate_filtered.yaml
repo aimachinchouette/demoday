@@ -1,0 +1,17 @@
+model:
+  name: minilm_torch
+  config:
+    model_name: sentence-transformers/all-MiniLM-L6-v2
+    batch_size: 8
+    max_length: 256
+    epochs: 3
+    learning_rate: 0.00002
+    seed: 42
+
+datasets:
+  train: datasets/preprocessed/near_duplicate_filtered/train.csv
+  validation: datasets/preprocessed/near_duplicate_filtered/validation.csv
+
+registry:
+  register: true
+  model_name: CEFR_classification_minilm_torch_near_duplicate_filtered

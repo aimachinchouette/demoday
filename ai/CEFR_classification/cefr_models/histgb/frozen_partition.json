@@ -1,0 +1,32 @@
+{
+  "assigned_families": 12993,
+  "catalogue_sha256": "e68c5867ae46f621122dd91bd81770f8a6aa419ebf69b6c64f8b2b4c6bbd5da2",
+  "catalogue_version": "0.3.0",
+  "eligible_original_records": 13868,
+  "evaluation_policy": {
+    "balancing_scope": "training_only",
+    "cleaning_scope": "training_only",
+    "model_selection": "training_and_validation",
+    "test": "reserved_for_final_evaluation"
+  },
+  "f2_membership_sha256": "af03f8bdb9049297de6b1fe293810c733ebe7de3a581238f5d0a37a70f704d6e",
+  "git_commit": "5b09057396ff5ed5207d2fcdf211b4cd6ce4c03e",
+  "grouping_policy": "F2",
+  "manifest_artifact": "partition_audit/membership.json",
+  "manifest_sha256": "1f412904625a61a34da8109a96ebe9289b8ef6effe3ee47477313a831f53a643",
+  "partition_counts": {
+    "test": 2723,
+    "train": 8165,
+    "validation": 2720
+  },
+  "partition_version": "1.1.0",
+  "production_eligible": false,
+  "report_sha256": "dc572c2bade34e723fa820c713c2e699d7efb0e1a136dd1571335a915c5c8fd3",
+  "reproduction_verified": true,
+  "retained_records": 13608,
+  "schema_version": 1,
+  "seed": 42,
+  "selected_run_id": "4b5625fa6e89498b9925ab12ebdd30a2",
+  "status": "frozen",
+  "title_grouping_run_id": "935bafb580384d74814c557d4c6eb94d"
+}

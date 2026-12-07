@@ -1,0 +1,12 @@
+model:
+  name: tfidf_logistic_regression
+  config:
+    max_iter: 1000
+
+datasets:
+  train: datasets/preprocessed/near_duplicate_filtered/train.csv
+  validation: datasets/preprocessed/near_duplicate_filtered/validation.csv
+
+registry:
+  register: true
+  model_name: CEFR_classification_tfidf_near_duplicate_filtered

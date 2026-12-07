@@ -1,0 +1,23 @@
+{
+  "repository": "UniversalCEFR/cefr_sp_en",
+  "revision": "b78901348bda9f5a823cd3da1f3fcb2dcc6c5725",
+  "config": null,
+  "requested_split": "train",
+  "downloaded_at": "2026-11-24T12:52:44.426783+00:00",
+  "splits": {
+    "train": {
+      "rows": 10004,
+      "columns": [
+        "title",
+        "lang",
+        "source_name",
+        "format",
+        "category",
+        "cefr_level",
+        "license",
+        "text"
+      ],
+      "features": "{'title': Value('string'), 'lang': Value('string'), 'source_name': Value('string'), 'format': Value('string'), 'category': Value('string'), 'cefr_level': Value('string'), 'license': Value('string'), 'text': Value('string')}"
+    }
+  }
+}

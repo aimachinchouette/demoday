@@ -1,0 +1,74 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: api
+    restart: unless-stopped
+    depends_on:
+      api-db:
+        condition: service_healthy
+    environment:
+      DB_HOST: api-db
+      DB_PORT: "5432"
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "127.0.0.1:${API_PORT}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  api-db:
+    image: postgres:19.0
+    container_name: api-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - api-db-data:/var/lib/postgresql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U ${DB_USER} -d ${DB_NAME}
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    ports:
+      - "127.0.0.1:${DB_PORT}:5432"
+
+  # pgadmin:
+  #   image: dpage/pgadmin4:9.19
+  #   container_name: pgadmin
+  #   restart: unless-stopped
+  #   depends_on:
+  #     api-db:
+  #       condition: service_healthy
+  #   environment:
+  #     PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL}
+  #     PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
+  #   ports:
+  #     - "127.0.0.1:${PGADMIN_PORT}:80"
+  #   volumes:
+  #     - pgadmin-data:/var/lib/pgadmin
+
+  adminer:
+    image: adminer:6.3.1
+    container_name: adminer
+    restart: unless-stopped
+    depends_on:
+      api-db:
+        condition: service_healthy
+    environment:
+      ADMINER_DEFAULT_SERVER: api-db
+    ports:
+      - "127.0.0.1:${ADMINER_PORT}:8080"
+volumes:
+  api-db-data:
+  pgadmin-data:

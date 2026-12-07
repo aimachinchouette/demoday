@@ -1,0 +1,13 @@
+model:
+  name: openai_prompt
+  config:
+    model_name: gpt-4o-mini
+    base_url: null
+    base_url_env: JEDHA_AI_BASE_URL
+    api_key_env: JEDHA_AI_API_KEY
+    temperature: 0
+    json_mode: false
+    batch_size: 8
+
+datasets:
+  test: datasets/preprocessed/near_duplicate_filtered/test.csv

@@ -1,0 +1,23 @@
+{
+  "repository": "UniversalCEFR/icle500_en",
+  "revision": "4230a70c3075c2f9cbde55420d8d29cedb875f89",
+  "config": null,
+  "requested_split": "train",
+  "downloaded_at": "2026-11-26T09:43:49.171820+00:00",
+  "splits": {
+    "train": {
+      "rows": 495,
+      "columns": [
+        "title",
+        "lang",
+        "source_name",
+        "format",
+        "category",
+        "cefr_level",
+        "license",
+        "text"
+      ],
+      "features": "{'title': Value('string'), 'lang': Value('string'), 'source_name': Value('string'), 'format': Value('string'), 'category': Value('string'), 'cefr_level': Value('string'), 'license': Value('string'), 'text': Value('string')}"
+    }
+  }
+}

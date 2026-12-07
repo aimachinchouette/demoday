@@ -1,0 +1,26 @@
+model:
+  name: tfidf_logistic_regression
+  config:
+    max_iter: 1000
+
+datasets:
+  train: datasets/preprocessed/basic/train.csv
+
+cross_validation:
+  n_splits: 5
+  shuffle: true
+  random_state: 42
+  scoring: f1_macro
+  n_jobs: 4
+
+param_grid:
+  tfidf__ngram_range:
+    - [1, 1]
+    - [1, 2]
+  classifier__C:
+    - 0.5
+    - 1.0
+    - 2.0
+
+output:
+  best_params_file: cefr_models/tfidf_logistic_regression/cross_validation_result.yaml

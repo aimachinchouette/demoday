@@ -1,0 +1,23 @@
+{
+  "repository": "UniversalCEFR/elg_cefr_en",
+  "revision": "5bcca039738fa3e611847964741234b73405718d",
+  "config": null,
+  "requested_split": "train",
+  "downloaded_at": "2026-11-26T09:40:40.623413+00:00",
+  "splits": {
+    "train": {
+      "rows": 712,
+      "columns": [
+        "title",
+        "lang",
+        "source_name",
+        "format",
+        "category",
+        "cefr_level",
+        "license",
+        "text"
+      ],
+      "features": "{'title': Value('string'), 'lang': Value('string'), 'source_name': Value('string'), 'format': Value('string'), 'category': Value('string'), 'cefr_level': Value('string'), 'license': Value('string'), 'text': Value('string')}"
+    }
+  }
+}

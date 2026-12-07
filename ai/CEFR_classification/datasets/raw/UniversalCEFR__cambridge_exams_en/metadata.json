@@ -1,0 +1,23 @@
+{
+  "repository": "UniversalCEFR/cambridge_exams_en",
+  "revision": "27cb64a28f823e56638a5b029f3716e438311168",
+  "config": null,
+  "requested_split": "train",
+  "downloaded_at": "2026-11-26T09:43:03.370438+00:00",
+  "splits": {
+    "train": {
+      "rows": 331,
+      "columns": [
+        "title",
+        "lang",
+        "source_name",
+        "format",
+        "category",
+        "cefr_level",
+        "license",
+        "text"
+      ],
+      "features": "{'title': Value('string'), 'lang': Value('string'), 'source_name': Value('string'), 'format': Value('string'), 'category': Value('string'), 'cefr_level': Value('string'), 'license': Value('string'), 'text': Value('string')}"
+    }
+  }
+}

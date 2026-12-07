@@ -1,0 +1,193 @@
+{
+  "canonical_labels": [
+    "A1",
+    "A2",
+    "B1",
+    "B2",
+    "C1",
+    "C2"
+  ],
+  "catalogue_version": "0.3.0",
+  "language": "en",
+  "review_date": "2026-11-28",
+  "schema_version": 1,
+  "sources": [
+    {
+      "audit_approved": true,
+      "deployment_approved": false,
+      "distribution_revision": "b78901348bda9f5a823cd3da1f3fcb2dcc6c5725",
+      "distribution_source": "https://huggingface.co/datasets/UniversalCEFR/cefr_sp_en",
+      "expected_records": 10004,
+      "expected_sha256": "0456ee315659418fa39c48883b05972eebcefcc0a00b4e8cadb06f0ac02df25c",
+      "external_ai_processing_approved": false,
+      "filename": "cefr-sp.json",
+      "granularity": "sentence",
+      "id": "cefr_sp_en",
+      "license_notes": "Verify original component licences and annotation redistribution conditions.",
+      "name": "CEFR-SP",
+      "observed_metadata": {
+        "category": "reference",
+        "distinct_titles": 1,
+        "format": "sentence-level",
+        "language": "en",
+        "records_with_titles": 10004,
+        "repository_license": "cc-by-nc-sa-4.0",
+        "row_license": "CC BY-NC-SA 4.0",
+        "source_name": "cefr-sp"
+      },
+      "original_source": "https://github.com/yukiar/CEFR-SP",
+      "pinned_download_url": "https://huggingface.co/datasets/UniversalCEFR/cefr_sp_en/resolve/b78901348bda9f5a823cd3da1f3fcb2dcc6c5725/cefr-sp.json",
+      "redistribution_approved": false,
+      "reported_license": "CC-BY-NC-SA-4.0",
+      "research_authorization": {
+        "basis": "project_owner_confirmation",
+        "date": "2026-11-28",
+        "publisher_conditions_independently_resolved": false,
+        "scope": "local_academic_research"
+      },
+      "research_status": "approved_for_local_research",
+      "snapshot_bytes": 3353222,
+      "snapshot_sha256": "0456ee315659418fa39c48883b05972eebcefcc0a00b4e8cadb06f0ac02df25c",
+      "snapshot_verification": {
+        "date": "2026-11-28",
+        "method": "upstream_blob_or_lfs_hash_and_size",
+        "original_acquisition_revision_known": false,
+        "status": "verified"
+      },
+      "training_approved": true
+    },
+    {
+      "audit_approved": true,
+      "deployment_approved": false,
+      "distribution_revision": "88ce5b3736bdb666b1f64f738451676b12028a33",
+      "distribution_source": "https://huggingface.co/datasets/UniversalCEFR/readme_en",
+      "expected_records": 2822,
+      "expected_sha256": "6c5cb5608b5379115c911a5dfbbbc458556b03014287863088885e918185af89",
+      "external_ai_processing_approved": false,
+      "filename": "readme_en.json",
+      "granularity": "sentence",
+      "id": "readme_en",
+      "license_notes": "Original authors specify non-commercial purposes. Verify source-specific restrictions.",
+      "name": "ReadMe++",
+      "observed_metadata": {
+        "category": "reference",
+        "distinct_titles": 1,
+        "format": "sentence-level",
+        "language": "en",
+        "records_with_titles": 2822,
+        "repository_license": "cc-by-nc-sa-4.0",
+        "row_license": "CC BY SA NC 4.0",
+        "source_name": "readme"
+      },
+      "original_source": "https://github.com/tareknaous/readme",
+      "pinned_download_url": "https://huggingface.co/datasets/UniversalCEFR/readme_en/resolve/88ce5b3736bdb666b1f64f738451676b12028a33/readme_en.json",
+      "redistribution_approved": false,
+      "reported_license": "CC-BY-NC-SA-4.0",
+      "research_authorization": {
+        "basis": "project_owner_confirmation",
+        "date": "2026-11-28",
+        "publisher_conditions_independently_resolved": false,
+        "scope": "local_academic_research"
+      },
+      "research_status": "approved_for_local_research",
+      "snapshot_bytes": 1023769,
+      "snapshot_sha256": "6c5cb5608b5379115c911a5dfbbbc458556b03014287863088885e918185af89",
+      "snapshot_verification": {
+        "date": "2026-11-28",
+        "method": "upstream_blob_or_lfs_hash_and_size",
+        "original_acquisition_revision_known": false,
+        "status": "verified"
+      },
+      "training_approved": true
+    },
+    {
+      "audit_approved": true,
+      "deployment_approved": false,
+      "distribution_revision": "5bcca039738fa3e611847964741234b73405718d",
+      "distribution_source": "https://huggingface.co/datasets/UniversalCEFR/elg_cefr_en",
+      "expected_records": 712,
+      "expected_sha256": "5f748ae566c6470389681dbb1f3959dcf990b08a718e7bc81a176ed95eee2b98",
+      "external_ai_processing_approved": false,
+      "filename": "elg-cefr-en.json",
+      "granularity": "document",
+      "id": "elg_cefr_en",
+      "license_notes": "Repository and row metadata differ concerning ShareAlike. Academic non-commercial use specified.",
+      "name": "ELG-CEFR-EN",
+      "observed_metadata": {
+        "category": "reference",
+        "distinct_titles": 712,
+        "format": "document-level",
+        "language": "en",
+        "records_with_titles": 712,
+        "repository_license": "cc-by-nc-4.0",
+        "row_license": "CC BY-NC-SA 4.0",
+        "source_name": "elg-cefr-en"
+      },
+      "original_source": "https://www.edia.nl/resources/elg/downloads",
+      "pinned_download_url": "https://huggingface.co/datasets/UniversalCEFR/elg_cefr_en/resolve/5bcca039738fa3e611847964741234b73405718d/elg-cefr-en.json",
+      "redistribution_approved": false,
+      "reported_license": "CC-BY-NC-4.0",
+      "research_authorization": {
+        "basis": "project_owner_confirmation",
+        "date": "2026-11-28",
+        "publisher_conditions_independently_resolved": false,
+        "scope": "local_academic_research"
+      },
+      "research_status": "approved_for_local_research",
+      "snapshot_bytes": 1776492,
+      "snapshot_sha256": "5f748ae566c6470389681dbb1f3959dcf990b08a718e7bc81a176ed95eee2b98",
+      "snapshot_verification": {
+        "date": "2026-11-28",
+        "method": "upstream_blob_or_lfs_hash_and_size",
+        "original_acquisition_revision_known": false,
+        "status": "verified"
+      },
+      "training_approved": true
+    },
+    {
+      "audit_approved": true,
+      "deployment_approved": false,
+      "distribution_revision": "27cb64a28f823e56638a5b029f3716e438311168",
+      "distribution_source": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en",
+      "expected_records": 331,
+      "expected_sha256": "e762c547dbf513a05c551a03479a9f521fedab41e50267638c3259b4d9b862c5",
+      "external_ai_processing_approved": false,
+      "filename": "cambridge_exams.json",
+      "granularity": "document",
+      "id": "cambridge_exams_en",
+      "license_notes": "Original publisher agreement restricts use, redistribution and release of derived assets.",
+      "name": "Cambridge Exams",
+      "observed_metadata": {
+        "category": "reference",
+        "distinct_titles": 71,
+        "format": "document-level",
+        "language": "en",
+        "records_with_titles": 331,
+        "repository_license": "cc-by-nc-sa-4.0",
+        "row_license": "CC BY-NC-SA 4.0",
+        "source_name": "cambridge-exams"
+      },
+      "original_source": "https://researchdatasets.cambridge.org/cambridge-english-readability-dataset",
+      "pinned_download_url": "https://huggingface.co/datasets/UniversalCEFR/cambridge_exams_en/resolve/27cb64a28f823e56638a5b029f3716e438311168/cambridge_exams.json",
+      "redistribution_approved": false,
+      "reported_license": "CC-BY-NC-SA-4.0",
+      "research_authorization": {
+        "basis": "project_owner_confirmation",
+        "date": "2026-11-28",
+        "publisher_conditions_independently_resolved": false,
+        "scope": "local_academic_research"
+      },
+      "research_status": "approved_for_local_research",
+      "snapshot_bytes": 1080934,
+      "snapshot_sha256": "e762c547dbf513a05c551a03479a9f521fedab41e50267638c3259b4d9b862c5",
+      "snapshot_verification": {
+        "date": "2026-11-28",
+        "method": "upstream_blob_or_lfs_hash_and_size",
+        "original_acquisition_revision_known": false,
+        "status": "verified"
+      },
+      "training_approved": true
+    }
+  ],
+  "task": "cefr_reading_difficulty"
+}

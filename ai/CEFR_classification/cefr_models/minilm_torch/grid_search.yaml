@@ -1,0 +1,36 @@
+model:
+  name: minilm_torch
+  config:
+    model_name: sentence-transformers/all-MiniLM-L6-v2
+    batch_size: 16
+    max_length: 128
+    epochs: 1
+    learning_rate: 0.00002
+    seed: 42
+
+datasets:
+  train: datasets/preprocessed/near_duplicate_filtered/train.csv
+
+cross_validation:
+  n_splits: 3
+  shuffle: true
+  random_state: 42
+  scoring: f1_macro
+  n_jobs: 1
+  max_samples: 5000
+
+param_grid:
+  learning_rate:
+    - 0.00001
+    - 0.00002
+    - 0.00003
+    - 0.00005
+    - 0.000075
+    - 0.0001
+  max_length:
+    - 128
+    - 192
+    - 256
+
+output:
+  best_params_file: cefr_models/minilm_torch/cross_validation_result.yaml

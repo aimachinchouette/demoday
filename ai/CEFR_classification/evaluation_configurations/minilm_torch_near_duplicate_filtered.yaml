@@ -1,0 +1,6 @@
+model:
+  registry_name: CEFR_classification_minilm_torch_near_duplicate_filtered
+  version: "1"
+
+datasets:
+  test: datasets/preprocessed/near_duplicate_filtered/test.csv

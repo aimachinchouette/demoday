@@ -1,0 +1,60 @@
+{
+  "builder_name": "json",
+  "citation": "",
+  "config_name": "default",
+  "dataset_name": "elg_cefr_en",
+  "dataset_size": 1644912,
+  "description": "",
+  "download_size": 1776492,
+  "features": {
+    "title": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "lang": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "source_name": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "format": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "category": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "cefr_level": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "license": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "text": {
+      "dtype": "string",
+      "_type": "Value"
+    }
+  },
+  "homepage": "",
+  "license": "",
+  "size_in_bytes": 3421404,
+  "splits": {
+    "train": {
+      "name": "train",
+      "num_bytes": 1644912,
+      "num_examples": 712,
+      "dataset_name": "elg_cefr_en"
+    }
+  },
+  "version": {
+    "version_str": "0.0.0",
+    "major": 0,
+    "minor": 0,
+    "patch": 0
+  }
+}

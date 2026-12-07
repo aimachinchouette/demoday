@@ -1,0 +1,23 @@
+info:
+  name: feeds_update
+  type: http
+  seq: 8
+
+http:
+  method: PATCH
+  url: "{{base_url}}/api/v1/feeds/{{feed_id}}"
+  body:
+    type: json
+    data: |-
+      {
+        "title": "Updated Bruno feed",
+        "folder": "Updated"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

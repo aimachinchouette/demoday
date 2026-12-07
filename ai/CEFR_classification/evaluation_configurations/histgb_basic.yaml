@@ -1,0 +1,6 @@
+model:
+  registry_name: english-cefr-classifier-histgb
+  version: "2"
+
+datasets:
+  test: datasets/preprocessed/basic/test.csv

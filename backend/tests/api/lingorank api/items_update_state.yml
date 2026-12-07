@@ -1,0 +1,23 @@
+info:
+  name: items_update_state
+  type: http
+  seq: 12
+
+http:
+  method: PATCH
+  url: "{{base_url}}/api/v1/items/{{item_id}}/state"
+  body:
+    type: json
+    data: |-
+      {
+        "is_read": true,
+        "is_starred": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

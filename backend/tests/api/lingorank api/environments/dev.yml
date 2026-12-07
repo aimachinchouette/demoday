@@ -1,0 +1,8 @@
+name: dev
+variables:
+  - name: base_url
+    value: http://127.0.0.1:5003
+  - name: user_email
+    value: a@a.com
+  - name: user_password
+    value: a@a.com
