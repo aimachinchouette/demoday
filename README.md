@@ -96,7 +96,6 @@ Le front est développé en React, pour faciliter éventuellement un développem
 On usilise mlflow pour tracer les entrainement.
 
 ### Modèle classification niveau anglais
-(à compléter)
 - choix des dataset
 - analyse des datas
 - processing datas
@@ -119,11 +118,3 @@ Idéalement notre modèle serait constituer d'un modele avec autant de head de c
 
 Un article est découpé en phrases et chaque phrase est notéee. On pondère ensuite ces notes pour la notes globale d'un article.
 
-
-
-problématiques:
-- dataset avec texte court
-
-
-
-### Modèle transformer
