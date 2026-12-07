@@ -39,7 +39,7 @@ Dans le deck, des boutons 1×, 1,25× et 1,5× sous la vidéo permettent de choi
 À noter : dans la vidéo, les niveaux CEFR affichés sont des valeurs d'exemple fixées en base pour la démo, pas des prédictions du modèle.
 
 ## Présentation
-Inforank est constituté de 3 blocs:
+Lingorank est constitué de 3 blocs:
 - l'entrainement des modèles
 - le backend RSS
 - le frontend RSS
@@ -64,7 +64,8 @@ La backend utilise:
 Les ressources RSS cont personnelles.
 Les routes sur les ressources personnelles sont protégées et demande une authentification préalable.
 Nous utilisons un système de jeton JWT.
-On récupère un jeton sur /auth/login en fournissant login/password
+On récupère un jeton sur /auth/login en fournissant login/password.
+Toutes les routes ci-dessous sont préfixées par `/api/v1`. Le contrôle de santé est sur `/health`.
 
 Authentification (publique)
 | Méthode | Route | Rôle |
@@ -85,7 +86,7 @@ Flux (nécessite token utilisateur)
 Articles (nécessite token utilisateur)
 | Méthode | Route | Rôle |
 |---|---|---|
-| GET | `/items` | Liste paginée par curseur. Filtres : `filter` (all/unread/starred), `feed_id`, `folder`, `since`, `q` (recherche plein texte), `limit`. |
+| GET | `/items` | Liste paginée par curseur. Filtres : `filter` (all/unread/starred), `feed_id`, `folder`, `since`, `q` (recherche dans le titre et le contenu), `limit` (20 par défaut, 100 au maximum), `cursor`. |
 | GET | `/items/{id}` | Contenu complet d'un article. |
 | PATCH | `/items/{id}/state` | Marque lu/non lu ou favori. |
 
@@ -93,8 +94,7 @@ Articles (nécessite token utilisateur)
 ![db-schema](./docs/diagrams/db-schema.png)
 
 ### workers
-Les workers fonctionnent de manière asynchrone car les traitements sont potentiellement long.
-On amorce les traitements en publiant en publiant dans une queue (à définir)
+Les workers sont des commandes lancées à la demande depuis `backend/` (`make fetch_rss`, `make evaluate_missing_cefr`). Il n'y a pas de file d'attente ni de planification dans le code.
 
 
 #### Worker fetchRss
@@ -102,8 +102,9 @@ Il parcourt tous les flux enregsitrés.
 Pour chaque flux il récupère les items et enregistré dans notre base de données nouveaux items
 
 #### Worker classification CEFR
-Il prend entrée une liste d'item rss.
-Pour chaque item, il sollicite le modèle de classification pour évaluer la complexité linguistique et enregistre le résultats dans la BDD.
+Il sélectionne les articles qui n'ont pas encore de niveau CEFR.
+Pour chaque article, il soumet le titre et le contenu au modèle de classification et enregistre le niveau prédit dans la BDD.
+
 
 ## Frontend RSS
 Interface web qui permet à un utilisateur de :
@@ -134,12 +135,7 @@ DistilBERT, un MLP, TF-IDF et un LLM en zero-shot ont été testés et comparés
 Résultats du modèle retenu sur le test final (159 documents réservés) : accuracy 76,7 %, macro F1 76,5 %, 97,5 % à un niveau CEFR près, 7,86 ms par document sur CPU.
 Le détail est dans [ai/CEFR_classification/cefr_models/histgb/README.fr.md](./ai/CEFR_classification/cefr_models/histgb/README.fr.md).
 
-approche de classification:
-- on associe plusieurs notes à un texte. une pour complexité orthographique, conjugaison ...
-- on combine les notes précédentes pour générer note globale
-
-Le modèle doit prendre entrée un texte et nous ressortir pour chaque sous catégories les proba de classification A1: 5%, A2: 10%, ...
-Idéalement notre modèle serait constituer d'un modele avec autant de head de classification que de sous catégories - afin de limiter le nombre de modèles et mutualiser "la compréhension du langage"
-
-Un article est découpé en phrases et chaque phrase est notéee. On pondère ensuite ces notes pour la notes globale d'un article.
-
+fonctionnement du modèle retenu :
+- le texte entier (titre et contenu de l'article) est transformé en 32 features numériques (vocabulaire, structure des phrases, lisibilité)
+- un classifieur HistGradientBoosting prédit un niveau parmi A1, A2, B1, B2, C1, C2
+- les probabilités sont calibrées ; le niveau prédit est enregistré avec l'article

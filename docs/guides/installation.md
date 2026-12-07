@@ -1,8 +1,8 @@
 # Guide installation
 
 ```bash
-git clone git@github.com:aimachinchouette/lingorank.git
-cd lingorank
+git clone git@github.com:aimachinchouette/demoday.git
+cd demoday
 ```
 
 Le code est divisé en 3 blocs indépendants:
@@ -78,21 +78,22 @@ Adapter le port en fonction de la variable d'environnement MLFLOW_PORT
 ```bash
 make download_dataset_UniversalCEFR
 make download_dataset_ReadMe
-make preprocess_dataset
-make train_cefr
+cd CEFR_classification
+make preprocess_basic
+make train1        # baseline TF-IDF
 ```
 L'entrainement doit être visible dans mlflow
 
 ```bash
-make inference_test1
+make evaluate1
 ```
-L'inférence doit aussi être visible dans mlflow
+L'évaluation doit aussi être visible dans mlflow
 
 
 Pour entrainer le 2ème modèle
 ```bash
-make train_minilm
-make inference_test2
+make train4        # MiniLM
+make evaluate2
 ```
 
 
@@ -109,14 +110,13 @@ Adapter le .env si besoin:
 - les ports d'écoute
 
 ### DB
-la stack docker compose comporte aussi pgadmin et admirer pour faciliter l'exploration de la db en dev:
+la stack docker compose comporte aussi adminer pour faciliter l'exploration de la db en dev (pgadmin est présent mais commenté dans `compose.yml`).
 Par défaut:
-- pgadmin - [http://127.0.0.1:5005/](http://127.0.0.1:5005/)
 - adminer - [http://127.0.0.1:5006/](http://127.0.0.1:5006/)
 
 Pour configurer la connexion, il faut reprendre les paramètres de connexion du .env en faisant attention au dbhost qui doit correspondre à l'host db docker: api-db
 
-Lancer la DB rss (+ pgadmin et adminer);
+Lancer la DB rss (+ adminer);
 ```bash
 make serve_db_api
 ```
