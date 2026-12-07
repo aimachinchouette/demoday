@@ -64,9 +64,6 @@ Chaque famille est affectée à un seul jeu, pour limiter les fuites de données
 Le modèle retenu est entraîné sur les 471 documents du jeu Train.
 Le détail est dans [la doc du modèle](../../ai/CEFR_classification/cefr_models/histgb/README.fr.md).
 
-### Points de vigilance
-- certaines données sont potentiellement dupliquées entre les datasets
-- format des text. mix entre phrases simples et articles
 
 ## Analyse des datasets
 
@@ -78,4 +75,4 @@ Le détail est dans [la doc du modèle](../../ai/CEFR_classification/cefr_models
 ### Processing datasets
 - suppression des doublons
 - suppression des datas "proches" ? estimer la volumétrie et estimer impact
-...
+
